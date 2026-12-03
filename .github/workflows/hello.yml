@@ -1,0 +1,17 @@
+name: Hello World Workflow
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  greet:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repo
+        uses: actions/checkout@v4
+      - name: Print greeting from repository variable
+        run: echo "${{ vars.GREETING }}"
+      - name: Show run info
+        run: echo "Run by ${{ github.actor }} on branch ${{ github.ref_name }}"
